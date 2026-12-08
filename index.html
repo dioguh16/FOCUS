@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f4ef">
+  <meta name="description" content="FOCUS — um sistema simples para organizar tarefas, energia e hábitos.">
+  <title>FOCUS — Hoje</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="FOCUS início"><span class="brand-mark">f</span><span>FOCUS</span></a>
+      <p class="side-caption">O teu espaço de clareza</p>
+      <nav class="main-nav" aria-label="Navegação principal">
+        <button class="nav-item active" data-view="today"><span>◷</span> Hoje</button>
+        <button class="nav-item" data-view="inbox"><span>＋</span> Captura <b id="inbox-count" class="nav-count">0</b></button>
+        <button class="nav-item" data-view="projects"><span>▦</span> Projetos</button>
+        <button class="nav-item" data-view="habits"><span>◌</span> Hábitos e energia</button>
+        <button class="nav-item" data-view="review"><span>↗</span> Revisão</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="tiny-note">Pequenos passos.<br>Menos pressão.</div>
+        <span class="version-label" id="version-label">v1.0.0</span>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="mobile-brand"><span class="brand-mark">f</span><strong>FOCUS</strong></div>
+        <div class="date-label" id="date-label"></div>
+        <button class="icon-button" id="quick-add-top" title="Captura rápida" aria-label="Captura rápida">＋</button>
+      </header>
+
+      <div id="update-banner" class="update-banner hidden" role="status">
+        <div><strong>Há uma versão nova disponível.</strong><span id="update-version"></span></div>
+        <button class="button button-dark button-small" id="update-now">Atualizar</button>
+      </div>
+
+      <section id="view-today" class="view active">
+        <div class="welcome-row">
+          <div>
+            <p class="eyebrow">O TEU DIA, AO TEU RITMO</p>
+            <h1>Bom dia<span class="period-dot">.</span></h1>
+            <p class="subtitle">Não precisas de resolver tudo. Só precisas de escolher o próximo passo.</p>
+          </div>
+          <div class="energy-card">
+            <span class="micro-label">Como está a tua energia?</span>
+            <div class="energy-options" id="today-energy">
+              <button data-energy="low" aria-pressed="false">Baixa</button>
+              <button data-energy="normal" aria-pressed="true">Normal</button>
+              <button data-energy="high" aria-pressed="false">Alta</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="today-grid">
+          <div class="panel priorities-panel">
+            <div class="panel-heading">
+              <div><p class="eyebrow">FOCO DO DIA</p><h2>As minhas prioridades</h2></div>
+              <span class="soft-pill" id="priority-progress">0 de 3</span>
+            </div>
+            <p class="helper-text">Escolhe até três tarefas importantes. O resto pode esperar.</p>
+            <div id="priority-list" class="task-list"></div>
+            <button class="text-button" id="choose-priority">＋ Adicionar prioridade</button>
+          </div>
+
+          <div class="panel next-panel">
+            <p class="eyebrow">UM PASSO DE CADA VEZ</p>
+            <h2>Próxima ação</h2>
+            <div id="next-action-content" class="next-action-content">
+              <div class="empty-orb">→</div>
+              <p>Ainda não escolheste uma próxima ação.</p>
+            </div>
+            <button class="button button-dark full-button" id="start-focus">Começar 10 minutos <span>→</span></button>
+            <p class="tiny-muted">Não é preciso acabar. Basta começar.</p>
+          </div>
+        </div>
+
+        <div class="lower-grid">
+          <div class="panel">
+            <div class="panel-heading"><div><p class="eyebrow">SEM COMPLICAÇÕES</p><h2>Outras tarefas</h2></div><button class="round-plus" id="add-task" aria-label="Adicionar tarefa">＋</button></div>
+            <div id="other-task-list" class="task-list"></div>
+            <div id="empty-tasks" class="empty-state">Sem tarefas por agora. Podes aproveitar o espaço ou capturar algo para mais tarde.</div>
+          </div>
+          <div class="panel gentle-panel">
+            <div class="gentle-icon">✳</div>
+            <p class="eyebrow">LEMBRETE</p>
+            <h2>Consistência não é perfeição.</h2>
+            <p>Se o plano não funcionar hoje, ajusta-o. Não precisas de começar tudo de novo amanhã.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-inbox" class="view">
+        <div class="page-heading"><p class="eyebrow">TIRA DA CABEÇA</p><h1>Captura<span class="period-dot">.</span></h1><p class="subtitle">Regista primeiro. Organiza depois — não precisas de decidir tudo agora.</p></div>
+        <div class="panel capture-panel">
+          <form id="capture-form" class="capture-form"><input id="capture-input" maxlength="160" placeholder="O que não queres esquecer?" autocomplete="off" required><button class="button button-dark">Guardar na captura</button></form>
+          <p class="tiny-muted">Ideias, tarefas, recados ou coisas para pesquisar. Tudo pode entrar aqui.</p>
+        </div>
+        <div class="section-heading"><h2>Por organizar</h2><span class="soft-pill" id="inbox-total">0 itens</span></div>
+        <div id="inbox-list" class="stack-list"></div>
+        <div id="inbox-empty" class="empty-state panel">A tua caixa está vazia. Boa — não precisas de preencher espaço só porque existe.</div>
+      </section>
+
+      <section id="view-projects" class="view">
+        <div class="page-heading"><p class="eyebrow">COISAS COM VÁRIAS ETAPAS</p><h1>Projetos<span class="period-dot">.</span></h1><p class="subtitle">Um projeto fica mais leve quando sabes qual é a próxima ação.</p></div>
+        <form id="project-form" class="inline-create"><input id="project-input" maxlength="90" placeholder="Nome do projeto (ex.: tratar do carro)" required><button class="button button-dark">Criar projeto</button></form>
+        <div id="projects-list" class="projects-grid"></div>
+        <div id="projects-empty" class="empty-state panel">Ainda não tens projetos. Podes começar com algo que exija mais do que uma tarefa.</div>
+      </section>
+
+      <section id="view-habits" class="view">
+        <div class="page-heading"><p class="eyebrow">OBSERVAR SEM JULGAR</p><h1>Hábitos e energia<span class="period-dot">.</span></h1><p class="subtitle">Procura padrões, não pontuações perfeitas. Podes deixar campos por preencher.</p></div>
+        <div class="habits-grid">
+          <div class="panel">
+            <p class="eyebrow">REGISTO DE HOJE</p><h2>Como correu o teu dia?</h2>
+            <form id="habit-form" class="habit-form">
+              <label>Sono <span>Horas dormidas</span><input id="sleep-input" type="number" min="0" max="24" step="0.5" placeholder="Ex.: 7.5"></label>
+              <label>Movimento <span>Fizeste algum movimento de que gostaste?</span><select id="movement-input"><option value="">Não registar</option><option value="yes">Sim</option><option value="no">Ainda não</option></select></label>
+              <label>Alimentação <span>Como sentiste a regularidade?</span><select id="food-input"><option value="">Não registar</option><option value="regular">Regular</option><option value="irregular">Irregular</option></select></label>
+              <label>Concentração <span>Como esteve a tua capacidade de foco?</span><select id="focus-input"><option value="">Não registar</option><option value="good">Boa</option><option value="mixed">Razoável</option><option value="hard">Difícil</option></select></label>
+              <button class="button button-dark">Guardar registo</button>
+            </form>
+          </div>
+          <div class="panel">
+            <p class="eyebrow">ÚLTIMOS REGISTOS</p><h2>Observações recentes</h2>
+            <div id="habit-history" class="habit-history"></div>
+            <p class="tiny-muted">Os registos ficam guardados apenas neste dispositivo.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-review" class="view">
+        <div class="page-heading"><p class="eyebrow">SEM CULPAS, COM CURIOSIDADE</p><h1>Revisão<span class="period-dot">.</span></h1><p class="subtitle">Uma pequena pausa para perceber o que ajudou e o que pode ser simplificado.</p></div>
+        <div class="review-stats" id="review-stats"></div>
+        <form id="review-form" class="panel review-form">
+          <p class="eyebrow">REVISÃO DA SEMANA</p><h2>O que aprendeste?</h2>
+          <label>O que correu bem?<textarea id="review-good" rows="3" placeholder="Mesmo que tenha sido uma coisa pequena…"></textarea></label>
+          <label>O que tornou as coisas mais difíceis?<textarea id="review-hard" rows="3" placeholder="Sem julgamento. Apenas para perceber."></textarea></label>
+          <label>O que podes simplificar na próxima semana?<textarea id="review-next" rows="3" placeholder="Uma pequena alteração é suficiente."></textarea></label>
+          <button class="button button-dark">Guardar revisão</button>
+          <p class="tiny-muted" id="review-saved"></p>
+        </form>
+        <div class="panel data-panel"><div><h2>Os teus dados</h2><p class="tiny-muted">Os dados são guardados localmente no navegador. Exporta uma cópia de segurança de vez em quando.</p></div><div class="data-actions"><button class="button button-outline" id="export-data">Exportar dados</button><label class="button button-outline file-button">Importar dados<input type="file" id="import-data" accept="application/json"></label><button class="text-button danger-text" id="clear-data">Apagar todos os dados</button></div></div>
+      </section>
+    </main>
+  </div>
+
+  <nav class="mobile-nav" aria-label="Navegação móvel">
+    <button class="active" data-view="today"><span>◷</span>Hoje</button><button data-view="inbox"><span>＋</span>Captura</button><button data-view="projects"><span>▦</span>Projetos</button><button data-view="habits"><span>◌</span>Hábitos</button><button data-view="review"><span>↗</span>Revisão</button>
+  </nav>
+
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card"><button class="modal-close" id="modal-close" aria-label="Fechar">×</button><p class="eyebrow" id="modal-eyebrow">FOCUS</p><h2 id="modal-title">Adicionar tarefa</h2><form id="task-form"><label>O que precisas de fazer?<input id="task-title" maxlength="160" required placeholder="Escreve uma ação concreta"></label><label>Projeto (opcional)<select id="task-project"><option value="">Sem projeto</option></select></label><div class="modal-actions"><button type="button" class="button button-outline" id="modal-cancel">Cancelar</button><button class="button button-dark">Guardar</button></div></form></div>
+  </div>
+
+  <div id="focus-overlay" class="focus-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="focus-title">
+    <div class="focus-card"><button class="modal-close" id="focus-close" aria-label="Fechar">×</button><p class="eyebrow">UM PASSO DE CADA VEZ</p><h2 id="focus-title">Começa por aqui.</h2><p id="focus-task-name" class="focus-task-name">Escolhe uma tarefa pequena.</p><div class="timer" id="timer-display">10:00</div><p class="tiny-muted" id="timer-message">Dez minutos são suficientes para começar.</p><div class="focus-actions"><button class="button button-dark" id="timer-start">Iniciar</button><button class="button button-outline" id="timer-reset">Recomeçar</button></div></div>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="./app.js" defer></script>
+</body>
+</html>

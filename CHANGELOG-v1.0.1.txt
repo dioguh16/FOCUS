@@ -1,0 +1,10 @@
+FOCUS — CHANGELOG
+=================
+
+v1.0.1 — 2026-12-07
+- Estrutura do projeto simplificada: todos os ficheiros ficam na mesma pasta.
+- Removidas as subpastas assets/ e versions/.
+- Atualizados os caminhos de CSS, JavaScript, manifest, ícones e service worker.
+- Atualizado o contador de versão para 1.0.1.
+- Documentação atualizada com a regra obrigatória de não criar pastas internas.
+- Mantidas as funcionalidades e os dados locais da versão anterior.

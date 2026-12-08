@@ -1,0 +1,253 @@
+# FOCUS — Guia funcional e técnico
+**Versão:** 1.0.1  
+**Data:** 7 de dezembro de 2026  
+**Estado:** Protótipo funcional; estrutura de ficheiros plana
+
+---
+
+## 1. Objetivo e filosofia
+
+FOCUS é um sistema pessoal de apoio à organização quotidiana, inspirado em princípios de Terapia Cognitivo-Comportamental (TCC) utilizados no apoio a adultos com PHDA. Não é uma ferramenta clínica nem substitui acompanhamento profissional.
+
+Princípio central: **o sistema deve ajudar especialmente nos dias em que a motivação, a atenção ou a organização estão mais difíceis.**
+
+A aplicação deve:
+- Reduzir decisões e carga mental.
+- Externalizar a memória através de captura simples.
+- Transformar intenções vagas em próximas ações concretas.
+- Incentivar passos pequenos e temporizados.
+- Permitir recomeçar sem culpa.
+- Evitar pressão baseada em sequências perfeitas, classificações ou notificações constantes.
+- Ser rápida, simples, acessível e utilizável em ecrãs pequenos.
+
+## 2. Áreas da aplicação
+
+### Hoje
+- Saudação e data.
+- Registo opcional de energia: baixa, normal ou alta.
+- Até três prioridades em aberto.
+- Destaque da próxima ação.
+- Lista de outras tarefas.
+- Temporizador de foco de dez minutos.
+
+### Captura
+- Caixa de entrada para pensamentos, ideias, recados e tarefas.
+- Converter um item capturado numa tarefa.
+- Eliminar itens já sem utilidade.
+- A captura deve exigir o mínimo de decisões possível.
+
+### Projetos
+- Criar projetos com várias etapas.
+- Adicionar tarefas diretamente a cada projeto.
+- Consultar progresso simples.
+- Apagar projetos sem apagar as tarefas associadas (as tarefas ficam sem projeto).
+
+### Hábitos e energia
+- Registo opcional de horas de sono.
+- Movimento, regularidade alimentar e concentração.
+- Histórico dos últimos sete registos.
+- O propósito é observar padrões, não avaliar ou julgar o utilizador.
+
+### Revisão
+- Resumo simples de tarefas concluídas, tarefas pendentes e projetos.
+- Perguntas: o que correu bem, o que dificultou e o que simplificar.
+- Exportação e importação de dados em JSON.
+- Eliminação dos dados mediante confirmação explícita.
+
+## 3. Rotina sugerida
+
+**Manhã (cerca de 3 minutos):**
+1. Consultar a página Hoje.
+2. Registar energia, se fizer sentido.
+3. Escolher até três prioridades.
+4. Definir a primeira ação concreta.
+
+**Durante o dia:**
+1. Capturar rapidamente qualquer assunto novo.
+2. Consultar a próxima ação quando houver bloqueio.
+3. Usar o temporizador de dez minutos para iniciar uma tarefa.
+4. Fazer pausas e ajustar o plano quando necessário.
+
+**Fim do dia (cerca de 3 minutos):**
+1. Ver o que foi concluído.
+2. Reavaliar o que ficou pendente.
+3. Registar observações opcionais.
+4. Preparar apenas o primeiro passo do dia seguinte.
+
+**Revisão semanal:**
+- Identificar o que ajudou.
+- Identificar obstáculos sem julgamento.
+- Escolher uma alteração pequena para testar.
+
+## 4. Princípios de UX/UI
+
+- Interface calma, com cores suaves e contraste legível.
+- A página Hoje deve ser o ponto de entrada.
+- Evitar mostrar listas demasiado longas de uma só vez.
+- Evitar excesso de badges, gráficos, alertas e animações.
+- Os controlos devem ter rótulos claros e áreas de toque confortáveis.
+- As tarefas concluídas podem ficar visualmente discretas.
+- Campos de hábitos são opcionais.
+- Nunca usar streaks ou mensagens punitivas.
+- O utilizador deve conseguir capturar uma ideia em poucos segundos.
+- A navegação deve funcionar em telemóvel e computador.
+- Manter acessibilidade: HTML semântico, foco visível, labels e estados acessíveis.
+
+## 5. Arquitetura técnica
+
+### Tecnologias
+- HTML5 semântico.
+- CSS3 responsivo, sem framework.
+- JavaScript moderno, sem framework nem dependências obrigatórias.
+- PWA através de `manifest.json` e `service-worker.js`.
+- GitHub Pages como alojamento estático.
+
+### Estrutura de ficheiros — regra obrigatória
+
+**Não quero pastas dentro do projeto. Todos os ficheiros da aplicação e da documentação têm de ficar juntos, na mesma pasta.** Não criar `assets/`, `css/`, `js/`, `icons/`, `versions/` nem subpastas semelhantes.
+
+A pasta externa do pacote pode identificar a versão (por exemplo `FOCUS-v1.0.1`), mas, depois de abrir essa pasta, todos os ficheiros devem estar diretamente no mesmo nível:
+
+```text
+FOCUS-v1.0.1/
+├── index.html
+├── styles.css
+├── app.js
+├── manifest.json
+├── service-worker.js
+├── version.json
+├── icon.svg
+├── icon-192.png
+├── icon-512.png
+├── README.md
+├── GUIA-v1.0.1.txt
+└── CHANGELOG-v1.0.1.txt
+```
+
+Ao publicar no GitHub, carregar todos estes ficheiros diretamente para a raiz do repositório. Não carregar a pasta exterior `FOCUS-v1.0.1` como uma subpasta do repositório.
+
+### Responsabilidades
+- `index.html`: estrutura e conteúdo das vistas.
+- `styles.css`: tema, componentes e adaptação responsiva.
+- `app.js`: estado, eventos, renderização, persistência e verificação de versão.
+- `manifest.json`: nome, ícones, âmbito e comportamento de instalação.
+- `service-worker.js`: cache offline e ciclo de vida da aplicação.
+- `version.json`: versão publicada que o cliente consulta.
+- ficheiros `GUIA-vX.Y.Z.txt` e `CHANGELOG-vX.Y.Z.txt` na raiz: documentação correspondente a cada versão.
+
+## 6. Dados e persistência
+
+A versão inicial usa `localStorage` com a chave `focus-data-v1`.
+
+Modelo de dados simplificado:
+- `tasks`: tarefas, estado concluído, prioridade, projeto e datas.
+- `inbox`: itens capturados.
+- `projects`: projetos.
+- `habits`: registos diários.
+- `reviews`: revisões.
+- `energy`: energia por dia.
+- `settings`: informação de configuração e versão.
+
+Regras:
+1. Não mudar nomes ou significado de campos sem migração.
+2. Não apagar dados durante uma atualização.
+3. Antes de alterações ao modelo, testar exportação e importação.
+4. Manter a exportação JSON compatível ou documentar a quebra.
+5. Não guardar dados pessoais sensíveis que não sejam necessários.
+6. A versão atual não sincroniza dados entre dispositivos.
+
+## 7. Sistema de versões
+
+Usar versionamento semântico:
+- **MAJOR** (`2.0.0`): alterações incompatíveis, migrações importantes ou reformulação estrutural.
+- **MINOR** (`1.1.0`): novas funcionalidades compatíveis.
+- **PATCH** (`1.0.1`): correções e pequenas melhorias compatíveis.
+
+### Em cada alteração publicada
+1. Incrementar a versão.
+2. Atualizar `version.json`.
+3. Atualizar `APP_VERSION` em `app.js`.
+4. Atualizar `CACHE_NAME` em `service-worker.js`.
+5. Criar a pasta ficheiros `GUIA-vX.Y.Z.txt` e `CHANGELOG-vX.Y.Z.txt` na raiz.
+6. Copiar este guia para a nova pasta e atualizar a secção de versão/histórico.
+7. Criar `CHANGELOG-vX.Y.Z.txt` na raiz com data, alterações, correções e notas de migração.
+8. Testar instalação, navegação, funcionamento offline e preservação dos dados.
+
+### Verificação de versão
+- Ao abrir a aplicação, `app.js` consulta `./version.json` com `cache: no-store`.
+- Se a versão remota diferir da versão incorporada na aplicação, é apresentado um aviso.
+- O utilizador pode atualizar e recarregar.
+- Se estiver offline, a falha de consulta não deve impedir a utilização da aplicação.
+- O service worker usa uma cache identificada pela versão e remove caches antigas na ativação da nova versão.
+
+Nota: a atualização automática depende de o navegador conseguir contactar o GitHub Pages. Em alojamento estático não existe um mecanismo de atualização instantânea garantida enquanto o dispositivo está offline.
+
+## 8. Processo recomendado para programar novas funcionalidades
+
+Antes de programar:
+1. Descrever o problema concreto que a alteração resolve.
+2. Confirmar que não duplica uma função existente.
+3. Definir o comportamento esperado e os estados vazios/erro.
+4. Identificar se altera o modelo de dados.
+5. Definir como testar em telemóvel e computador.
+
+Durante a implementação:
+1. Preferir funções pequenas e nomes explícitos.
+2. Evitar dependências externas sem necessidade.
+3. Manter a interface separada da lógica sempre que possível.
+4. Validar entradas do utilizador.
+5. Escapar conteúdo dinâmico antes de o inserir no HTML.
+6. Não introduzir telemetria, publicidade ou envio de dados sem decisão explícita.
+7. Manter a aplicação utilizável com teclado e leitor de ecrã.
+
+Depois da implementação:
+1. Testar todos os percursos afetados.
+2. Testar dados já existentes e dados vazios.
+3. Testar exportar/importar.
+4. Testar a atualização a partir da versão anterior.
+5. Atualizar a versão e o changelog.
+6. Confirmar que os dados existentes permanecem intactos.
+
+## 9. Testes mínimos antes de publicar
+
+- Abrir a aplicação no caminho raiz e num repositório GitHub Pages com subcaminho.
+- Navegar entre todas as secções.
+- Criar, concluir e apagar tarefas.
+- Criar projetos e tarefas dentro de projetos.
+- Capturar e converter itens.
+- Registar hábitos e rever histórico.
+- Guardar e voltar a abrir uma revisão.
+- Exportar, limpar e importar uma cópia de segurança.
+- Instalar como PWA.
+- Abrir offline depois da primeira visita.
+- Publicar uma versão de teste e confirmar que a aplicação deteta a alteração de `version.json`.
+- Confirmar que a atualização não elimina `localStorage`.
+
+## 10. Limitações conhecidas da versão 1.0.0
+
+- Os dados ficam apenas no navegador/dispositivo atual.
+- Não existe conta, sincronização ou colaboração.
+- A verificação de versão depende de ligação à Internet.
+- O temporizador funciona enquanto a página está aberta; não é um alarme garantido em segundo plano.
+- Não há notificações push.
+- A aplicação não faz recomendações clínicas nem interpreta dados de saúde.
+- O registo de hábitos é manual e opcional.
+
+## 11. Ideias futuras (não incluídas nesta versão)
+
+- Reorganização assistida da caixa de entrada.
+- Sugestão de tarefas com base no tempo disponível e energia indicada.
+- Calendário simples e blocos de tempo.
+- Lembretes locais opcionais, configuráveis e não intrusivos.
+- Pesquisa e filtros.
+- Sincronização entre dispositivos, apenas se for escolhida uma solução de backend.
+- Migração para IndexedDB caso o volume de dados cresça.
+
+---
+
+**Regra de produto:** cada nova funcionalidade deve reduzir fricção ou resolver um problema real. Se acrescentar mais manutenção do que valor, não deve entrar na aplicação.
+
+
+## 12. Regra permanente sobre pastas
+
+A estrutura do projeto deve permanecer plana: todos os ficheiros ficam na mesma pasta, sem diretórios internos. Esta regra aplica-se ao código, estilos, scripts, ícones, documentação e changelogs. Se forem adicionados novos ficheiros, devem ser colocados ao lado de `index.html`. Atualizar todos os caminhos relativos para apontarem diretamente para os ficheiros na raiz. A única pasta permitida é a pasta exterior do pacote de entrega, cujo nome identifica a versão atual (por exemplo `FOCUS-v1.0.1`).
